@@ -1,4 +1,7 @@
+import 'package:api_movie/models/now_playing_response.dart';
+import 'package:api_movie/providers/movie_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ListViewMovie extends StatelessWidget {
   const ListViewMovie({super.key, required this.size});
@@ -7,32 +10,42 @@ class ListViewMovie extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final moviesProvider = Provider.of<MovieProvider>(context);
+    List<Movie> movies = moviesProvider.movies;
     return SizedBox(
       width: double.infinity,
       height: size.height * .20,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: 100,
+        itemCount: movies.length,
         itemBuilder: (_, i) => Padding(
           padding: EdgeInsetsGeometry.symmetric(horizontal: 5),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(20),
-            child: Container(
-              width: 150,
-              height: 300,
-              color: Colors.blue,
+            child: SizedBox(
+              width: 120,
+              height: 350,
+              //color: Colors.blue,
               child: Column(
                 children: [
-                  Container(
-                    width: 150,
-                    height: 220,
-                    child: const FadeInImage(
-                      placeholder: AssetImage('assets/no-image.jpg'),
-                      image: AssetImage('assets/forest.jpg'),
-                      fit: BoxFit.cover,
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: SizedBox(
+                      width: 120,
+                      height: 140,
+                      child: FadeInImage(
+                        placeholder: AssetImage('assets/no-image.jpg'),
+                        image: NetworkImage(movies[i].getFullPosterPath),
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
-                  Text("Algo interessante"),
+                  Text(
+                    movies[i].title,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                 ],
               ),
             ),

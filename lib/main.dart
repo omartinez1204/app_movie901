@@ -1,3 +1,4 @@
+import 'package:api_movie/screens/details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/screen_provider.dart';
@@ -31,6 +32,10 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: HomeScreens(),
+      //initialRoute: 'deteails',
+      routes: {
+        'details': ( _ )=>DetailsScreen(),
+      },
       theme: ThemeData(
         
         primarySwatch: Colors.blue,

@@ -11,10 +11,19 @@ class HomeSwiper extends StatelessWidget {
   Widget build(BuildContext context) {
     final moviesProvider = Provider.of<MovieProvider>(context);
     List<Movie> movies = moviesProvider.movies;
+
+    if (moviesProvider.isLoading) {
+      return SizedBox(
+        width: double.infinity,
+        height: size.height * 0.8,
+        child: const Center(child: CircularProgressIndicator()),
+      );
+    }
     return Swiper(
-      itemCount: movies.length, 
+      itemCount: movies.length,
       itemWidth: size.width * 0.8,
       itemHeight: size.height * 0.5,
+      autoplay: true,
       itemBuilder: (context, index) => Padding(
         padding: const EdgeInsets.all(10),
         child: ClipRRect(
@@ -29,9 +38,11 @@ class HomeSwiper extends StatelessWidget {
       //autoplay: true,
       indicatorLayout: PageIndicatorLayout.SCALE,
       layout: SwiperLayout.STACK,
-      /*onIndexChanged: (value) {
-        print('index: $value');
-      },*/
+      onTap: (index) => Navigator.pushNamed(
+        context,
+        'details',
+        arguments: movies[index],
+      ),
     );
   }
 }

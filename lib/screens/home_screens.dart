@@ -11,16 +11,6 @@ class HomeScreens extends StatelessWidget {
 
     Size size = MediaQuery.of(context).size;
 
-//TODO: --- Obtener el provider
-    final providerBody = Provider.of<ScreenProvider>(context);
-
-    final bodys = [
-      BodyUno(),
-      BodyDos(),
-      BodyTres(),
-    ];
-
-
     return Scaffold(
       appBar: AppBar(
         title: Center(child: const Text('Home Api Movie')),
@@ -32,27 +22,8 @@ class HomeScreens extends StatelessWidget {
             SizedBox(height: 20,),
             ListViewMovie(size: size),
             SizedBox(height: 20,),
-            // ListViewMovie(size: size),
-            // SizedBox(height: 20,),
-            // ListViewMovie(size: size),
-            // SizedBox(height: 20,),
-            // ListViewMovie(size: size),
-            // SizedBox(height: 20,),
-            // ListViewMovie(size: size),
           ],
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.movie), label: 'Movies'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-          BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Seettings'),
-        ],
-        
-        currentIndex: providerBody.currentIndex,
-        onTap: (index) {
-          providerBody.setCurrentIndex(index);
-        },
       ),
     );
   }
